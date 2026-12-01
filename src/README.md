@@ -24,13 +24,13 @@ can contain the name (headings, navigation captions, wordmark); only fixed
 labels such as table heads use it. No shadows, gradients, rounded cards or
 motion. Scrollbars are thin and square in the `--mute` colour.
 
-| Element    | Choice                                                                                                |
-| ---------- | ----------------------------------------------------------------------------------------------------- |
-| Text font  | Archivo (variable, width axis used for condensed headings)                                            |
-| Code font  | IBM Plex Mono                                                                                         |
-| Font files | `_static/fonts/*.woff2`, latin subset, self-hosted; SIL OFL licences next to them                     |
-| Colours    | `src/styles/tokens.css`; light by default, dark via `prefers-color-scheme` or the masthead switch     |
-| Logo       | `_static/logo.svg` (signal block with a ring-and-stem "a"); `_static/favicon.ico` is its 32 px raster |
+| Element    | Choice                                                                                            |
+| ---------- | ------------------------------------------------------------------------------------------------- |
+| Text font  | Archivo (variable, width axis used for condensed headings)                                        |
+| Code font  | IBM Plex Mono                                                                                     |
+| Font files | `_static/fonts/*.woff2`, latin subset, self-hosted; SIL OFL licences next to them                 |
+| Colours    | `src/styles/tokens.css`; light by default, dark via `prefers-color-scheme` or the masthead switch |
+| Logo       | `_static/logo.svg`, `logo-dark.svg`: transparent full mark at 44 px, switched in `layout.css`     |
 
 Banned on purpose, so the site does not drift back to a template look:
 gradients, glass effects, large soft shadows, scroll or fade-in

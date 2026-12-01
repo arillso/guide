@@ -17,7 +17,7 @@ theme (`_theme/arillso/`, styles and scripts in `src/`).
 | `_theme/arillso/`                | Sphinx theme: `theme.toml` and `layout.html`, inheriting only the `basic` templates (search page).                                                           |
 | `scripts/`                       | Python and shell helpers — `collection_cache.py` (collection cache), `normalize_collections.py` (normalisation pass), `build_frontend.sh` (frontend bundle). |
 | `rst/`                           | Hand-written Sphinx sources plus the generated collection trees that `antsibull-docs` writes during the build.                                               |
-| `_static/`                       | Tracked `logo.svg`, `favicon.ico` and `fonts/` (self-hosted, SIL OFL), plus the bundles `custom.css` and `custom.js` that the frontend build regenerates.    |
+| `_static/`                       | Tracked `logo.svg`, `logo-dark.svg`, `favicon.ico`, `favicon.svg`, `apple-touch-icon.png`, `fonts/` (SIL OFL); `custom.css`/`custom.js` are rebuilt.         |
 | `tests/`                         | Pytest suite for the build scripts (collection cache, normaliser).                                                                                           |
 | `versions.env`                   | Pinned collection and tool versions, read by `build.sh`, `collection_cache.py` and `conf.py`.                                                                |
 | `build.sh`                       | Top-level build entry point — orchestrates the steps below.                                                                                                  |
