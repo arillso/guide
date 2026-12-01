@@ -30,7 +30,7 @@ motion. Scrollbars are thin and square in the `--mute` colour.
 | Code font  | IBM Plex Mono                                                                                     |
 | Font files | `_static/fonts/*.woff2`, latin subset, self-hosted; SIL OFL licences next to them                 |
 | Colours    | `src/styles/tokens.css`; light by default, dark via `prefers-color-scheme` or the masthead switch |
-| Logo       | `_static/logo.svg`, `logo-dark.svg`: the "a" only, the full mark is too fine at 28 px             |
+| Logo       | `_static/logo.svg`, `logo-dark.svg`: full mark, 48 px (96 px below 2x density)                    |
 
 Banned on purpose, so the site does not drift back to a template look:
 gradients, glass effects, large soft shadows, scroll or fade-in
