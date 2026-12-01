@@ -37,6 +37,29 @@
   height: 28px;
 }
 
+/* Logo follows the scheme the same way tokens.css does: media query unless forced light, or data-theme. */
+.wordmark .logo-dark {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .wordmark .logo-light {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .wordmark .logo-dark {
+    display: block;
+  }
+}
+
+:root[data-theme="dark"] .wordmark .logo-light {
+  display: none;
+}
+
+:root[data-theme="dark"] .wordmark .logo-dark {
+  display: block;
+}
+
 .masthead-search {
   flex: 0 1 12rem;
   min-width: 0;

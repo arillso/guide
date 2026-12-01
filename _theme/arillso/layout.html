@@ -12,6 +12,8 @@
 <link rel="preload" href="{{ pathto('_static/fonts/archivo-var.woff2', 1) }}" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{{ pathto('_static/fonts/ibm-plex-mono-400.woff2', 1) }}" as="font" type="font/woff2" crossorigin>
 <meta name="color-scheme" content="light dark">
+<link rel="icon" href="{{ pathto('_static/favicon.svg', 1) }}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{{ pathto('_static/apple-touch-icon.png', 1) }}">
 <meta property="og:title" content="{{ title|striptags|e }}">
 <meta property="og:description" content="Reference for the arillso Ansible collections, the arillso/ansible container image, the action.playbook GitHub Action and the go.ansible library.">
 <meta property="og:type" content="website">
@@ -34,7 +36,8 @@
     <span class="nav-toggle-bars" aria-hidden="true"></span><span class="nav-toggle-label">Contents</span>
   </button>
   <a class="wordmark" href="{{ pathto(root_doc)|e }}">
-    <img src="{{ pathto('_static/logo.svg', 1) }}" alt="" width="28" height="28">
+    <img class="logo-light" src="{{ pathto('_static/logo.svg', 1) }}" alt="" width="28" height="28">
+    <img class="logo-dark" src="{{ pathto('_static/logo-dark.svg', 1) }}" alt="" width="28" height="28">
     <span>arillso<b>/</b>guide</span>
   </a>
   <form class="masthead-search" action="{{ pathto('search') }}" method="get" role="search">

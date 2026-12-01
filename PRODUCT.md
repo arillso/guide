@@ -54,7 +54,8 @@ GitHub workflow (`action.playbook`) or from Go (`go.ansible`).
 - Voice: factual. Every claim must be backed by the upstream repositories.
   No marketing phrasing ("production-ready", "battle-tested", "seamless").
 - Open source, MIT licensed.
-- Assets: `_static/logo.svg`, `_static/favicon.ico`.
+- Assets: `_static/logo.svg`, `_static/logo-dark.svg`, `_static/favicon.svg`,
+  `_static/favicon.ico`, `_static/apple-touch-icon.png`.
 
 ## Evidence on Hand
 
