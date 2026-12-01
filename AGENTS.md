@@ -14,9 +14,9 @@ upstream `arillso.*` collections at build time.
 | `_well_known/security.txt.in`                | `_well_known_build/` (`scripts/security_txt.py`)           |
 | upstream collection repo                     | collection pages under `rst/collections/`                  |
 
-`_static/favicon.ico`, `_static/logo.svg` and `_static/fonts/` are tracked
-sources; the two `custom.*` bundles are overwritten on every build. The theme
-is the repo's own (`_theme/arillso/`, `html_theme = "arillso"`), inheriting
+`_static/logo.svg`, `logo-dark.svg`, `favicon.ico`, `favicon.svg`,
+`apple-touch-icon.png` and `fonts/` are tracked sources; the two `custom.*`
+bundles are overwritten on every build. The theme is the repo's own (`_theme/arillso/`, `html_theme = "arillso"`), inheriting
 only Sphinx's `basic` templates; there is no third-party Sphinx theme.
 
 ## Traps
