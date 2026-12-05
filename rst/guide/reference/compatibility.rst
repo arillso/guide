@@ -33,16 +33,16 @@ Ansible Galaxy; their requirements can differ.
      - ``requires_ansible``
      - Collection dependencies (``galaxy.yml``)
    * - :ref:`arillso.system <plugins_in_arillso.system>`
-     - 2.0.4
+     - @ARILLSO_SYSTEM_VERSION@
      - ``>=2.18.0``
      - ``ansible.posix >=2.0.0``, ``community.general >=9.0.0``,
        ``community.crypto >=2.0.0``
    * - :ref:`arillso.container <plugins_in_arillso.container>`
-     - 2.2.0
+     - @ARILLSO_CONTAINER_VERSION@
      - ``>=2.18.0``
      - ``arillso.system >=1.0.0``, ``community.docker >=3.4.11``
    * - :ref:`arillso.agent <plugins_in_arillso.agent>`
-     - 2.1.0
+     - @ARILLSO_AGENT_VERSION@
      - ``>=2.18.0``
      - ``arillso.system >=0.0.36``
 
@@ -78,8 +78,8 @@ Platforms as declared in ``meta/main.yml`` of each role in the documented
 release. ``EL`` covers RHEL and its rebuilds. A platform that is not listed
 is not declared, not necessarily broken.
 
-arillso.system 2.0.4
-~~~~~~~~~~~~~~~~~~~~
+arillso.system @ARILLSO_SYSTEM_VERSION@
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -115,8 +115,8 @@ arillso.system 2.0.4
      - jammy, noble
      - --
 
-arillso.container 2.2.0
-~~~~~~~~~~~~~~~~~~~~~~~
+arillso.container @ARILLSO_CONTAINER_VERSION@
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
@@ -131,8 +131,8 @@ arillso.container 2.2.0
      - jammy, noble
      - 9
 
-arillso.agent 2.1.0
-~~~~~~~~~~~~~~~~~~~
+arillso.agent @ARILLSO_AGENT_VERSION@
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
 .. list-table::
    :header-rows: 1
