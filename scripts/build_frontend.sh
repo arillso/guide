@@ -6,7 +6,7 @@ set -u
 REPO_ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO_ROOT"
 
-# Resolve the locally-installed npm CLI tools. In the container image the
+# Resolve the locally-installed frontend CLI tools. In the container image the
 # dependencies live at /usr/src/node_modules (see Dockerfile), intentionally
 # outside the bind-mounted /project so they are not shadowed by the host
 # checkout. Prefer that bin dir, fall back to a project-local install (host

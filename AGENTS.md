@@ -47,9 +47,9 @@ only Sphinx's `basic` templates; there is no third-party Sphinx theme.
   `rst/collections/arillso/<c>/*_<kind>.rst` files into `rst_epilog`
   substitutions (`|system_version|`, `|system_roles|`, …) for the start
   page. Rename a variable in `versions.env` and the start page breaks.
-- `build.sh` runs `npm ci` itself when neither `node_modules/.bin/postcss`
-  nor `/usr/src/node_modules/.bin/postcss` exists; the Docker image ships
-  the latter.
+- `build.sh` runs `pnpm install --frozen-lockfile` itself when neither
+  `node_modules/.bin/postcss` nor `/usr/src/node_modules/.bin/postcss`
+  exists; the Docker image ships the latter.
 
 ## CI
 

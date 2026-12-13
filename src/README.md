@@ -77,6 +77,6 @@ animations, emoji icons, card grids, hero buttons, decorative badges.
 
 | Command                       | Purpose                                                 |
 | ----------------------------- | ------------------------------------------------------- |
-| `npm run build`               | Build CSS + JS once (runs `scripts/build_frontend.sh`). |
-| `npm run build:watch`         | Rebuild on change.                                      |
-| `./scripts/build_frontend.sh` | Same as `npm run build`; step 1 of `build.sh`.          |
+| `pnpm run build`              | Build CSS + JS once (runs `scripts/build_frontend.sh`). |
+| `pnpm run build:watch`        | Rebuild on change.                                      |
+| `./scripts/build_frontend.sh` | Same as `pnpm run build`; step 1 of `build.sh`.         |
