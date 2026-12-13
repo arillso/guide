@@ -12,7 +12,7 @@ concurrency:
     group: ${{ github.workflow }}-${{ github.ref }}
     cancel-in-progress: true
 
-# Build jobs run PR code (npm ci, build.sh, docker build) and only need read
+# Build jobs run PR code (pnpm install, build.sh, docker build) and only need read
 # access; write scopes are granted per job below.
 permissions:
     contents: read
@@ -25,6 +25,9 @@ jobs:
         steps:
             - name: Checkout Code
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+            - name: Setup pnpm
+              uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
             - name: Setup Python
               uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
