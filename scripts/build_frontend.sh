@@ -21,7 +21,7 @@ done
 export PATH
 
 # Single source for the postcss/esbuild command lines; `--watch` reuses them
-# for `npm run build:watch`.
+# for `pnpm run build:watch`.
 css() { postcss src/styles/index.css -o _static/custom.css "$@"; }
 js() { esbuild src/scripts/index.js --bundle --target=es2020 --outfile=_static/custom.js "$@"; }
 
