@@ -79,6 +79,12 @@ jobs:
     security-deps:
         name: Dependency Review
         uses: arillso/.github/.github/workflows/security-deps.yml@2026-12-13
+        with:
+            # caniuse-lite (CC-BY-4.0) is browser-support data that autoprefixer
+            # reads at build time; none of it ends up in the published CSS.
+            # Keep the reusable's default TruffleHog exemption.
+            allowed-dependencies: >-
+                pkg:githubactions/trufflesecurity/trufflehog,pkg:npm/caniuse-lite
         permissions:
             contents: read
             pull-requests: write
