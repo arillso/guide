@@ -56,8 +56,9 @@ only Sphinx's `basic` templates; there is no third-party Sphinx theme.
 Workflows call reusables from `arillso/.github`:
 
 - `pull-request.yml`: `pytest`, `./build.sh`, Sphinx linkcheck, Docker image
-  build + smoke test (target `docs`), secret scan, dependency review,
-  Claude review.
+  build + smoke test (target `docs`), secret scan, dependency review.
+- `pull-request-review.yml`: Claude review, kept apart so edits to
+  `pull-request.yml` still get reviewed.
 - `merge.yml`: build and deploy to GitHub Pages on push to `main`, secret scan.
 - `nightly-security.yml`: scheduled CodeQL (Python, JavaScript), secret
   scan, SBOM.
