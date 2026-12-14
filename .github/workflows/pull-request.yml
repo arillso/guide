@@ -75,7 +75,7 @@ jobs:
 
     security-deps:
         name: Dependency Review
-        uses: arillso/.github/.github/workflows/security-deps.yml@2026-12-05
+        uses: arillso/.github/.github/workflows/security-deps.yml@2026-12-13
         permissions:
             contents: read
             pull-requests: write
@@ -105,10 +105,10 @@ jobs:
 
             - name: Secret scan
               if: always()
-              uses: arillso/.github/actions/secret-scan@2026-12-11
+              uses: arillso/.github/actions/secret-scan@2026-12-13
 
             - name: Evaluate needs
               if: always()
-              uses: arillso/.github/actions/needs-gate@2026-12-11
+              uses: arillso/.github/actions/needs-gate@2026-12-13
               with:
                   needs: ${{ toJSON(needs) }}
