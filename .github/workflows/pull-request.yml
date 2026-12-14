@@ -12,7 +12,7 @@ concurrency:
     group: ${{ github.workflow }}-${{ github.ref }}
     cancel-in-progress: true
 
-# Build jobs run PR code (npm ci, build.sh, docker build) and only need read
+# Build jobs run PR code (pnpm install, build.sh, docker build) and only need read
 # access; write scopes are granted per job below.
 permissions:
     contents: read
@@ -25,6 +25,9 @@ jobs:
         steps:
             - name: Checkout Code
               uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+            - name: Setup pnpm
+              uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
 
             - name: Setup Python
               uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
@@ -76,6 +79,12 @@ jobs:
     security-deps:
         name: Dependency Review
         uses: arillso/.github/.github/workflows/security-deps.yml@2026-12-13
+        with:
+            # caniuse-lite (CC-BY-4.0) is browser-support data that autoprefixer
+            # reads at build time; none of it ends up in the published CSS.
+            # Keep the reusable's default TruffleHog exemption.
+            allowed-dependencies: >-
+                pkg:githubactions/trufflesecurity/trufflehog,pkg:npm/caniuse-lite
         permissions:
             contents: read
             pull-requests: write

@@ -16,11 +16,19 @@ pre-commit:
     commands:
         prettier:
             glob: "*.{json,yml,yaml,md}"
-            exclude: "(^build/|^temp-rst/|^rst/collections/)"
+            exclude:
+                - "build/**"
+                - "temp-rst/**"
+                - "rst/collections/**"
+                - pnpm-lock.yaml
             run: npx --yes -- prettier --check {staged_files}
         yamllint:
             glob: "*.{yml,yaml}"
-            exclude: "(^build/|^temp-rst/|^rst/collections/)"
+            exclude:
+                - "build/**"
+                - "temp-rst/**"
+                - "rst/collections/**"
+                - pnpm-lock.yaml
             run: yamllint -c .yamllint.yml {staged_files}
         markdownlint:
             glob: "*.md"

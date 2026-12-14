@@ -1,8 +1,9 @@
 # Multi-stage Dockerfile for the arillso guide.
 #
 # Stage 1 (`builder`) installs Python and Node dependencies into the standard
-# system locations using `pip install -r requirements.txt` and `npm ci`. No
-# packages are installed globally (no `-g` flag).
+# system locations using `pip install -r requirements.txt` and
+# `pnpm install --frozen-lockfile`. No packages are installed globally (no `-g`
+# flag).
 #
 # Stage 2 (`docs`) is the slim runtime that `docker-compose.yml` builds via
 # `target: docs`. It carries only the minimal apt packages needed at build
@@ -15,7 +16,8 @@
 # antsibull-docs-parser, and antsibull-docs are no longer required.
 
 # Node runtime source. Debian's apt nodejs is too old for the frontend
-# toolchain (cssnano needs Node >= 22), so node + npm come from here.
+# toolchain (cssnano needs Node >= 22), so node + npm come from here. npm only
+# bootstraps pnpm: Node 25+ images no longer ship Corepack.
 FROM node:26.15.0-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS node
 
 # Shared base for builder and docs: Python plus Node/npm from the node stage.
@@ -57,8 +59,11 @@ RUN python -m venv /opt/venv \
     && pip install --no-cache-dir -r requirements.txt -r requirements-dev.txt
 
 # Node dependencies — installed locally into /usr/src/node_modules; no `-g`.
-COPY package.json package-lock.json ./
-RUN npm ci --no-audit --no-fund
+# npm exec runs the pnpm version pinned in package.json (packageManager), so
+# the image and CI share a single version source.
+COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN npm exec --yes -- "pnpm@$(node -p "require('./package.json').packageManager.split('@')[1]")" \
+        install --frozen-lockfile
 
 # ---------------------------------------------------------------------------
 # Stage 2: Docs runtime
@@ -82,7 +87,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY --from=builder /opt/venv /opt/venv
 COPY --from=builder /usr/src/node_modules /usr/src/node_modules
 
-# Expose the locally-installed npm CLI tools (postcss, esbuild) on PATH, and
+# Expose the locally-installed frontend CLI tools (postcss, esbuild) on PATH, and
 # let Node's require() (postcss.config.js plugins) resolve them from anywhere,
 # including a bind-mounted /project that has no node_modules of its own.
 ENV PATH=/usr/src/node_modules/.bin:$PATH \

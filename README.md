@@ -40,14 +40,14 @@ For a host-local build without dde:
 
 ```bash
 # 1. Install Python and Node dependencies
-npm ci
+pnpm install --frozen-lockfile
 pip install -r requirements.txt -r requirements-dev.txt
 
 # 2a. Full build (collections + Sphinx + frontend)
 ./build.sh
 
 # 2b. Or only rebuild the frontend bundle into _static/
-npm run build
+pnpm run build
 ```
 
 To work offline against an already-populated collection cache, set
@@ -58,15 +58,16 @@ overridden with `ARILLSO_COLLECTIONS_CACHE` (defaults to
 Watch mode while editing the frontend:
 
 ```bash
-npm run build:watch       # PostCSS + esbuild, rebuild on change
+pnpm run build:watch      # PostCSS + esbuild, rebuild on change
 ```
 
 ## Build Steps
 
 `./build.sh` runs the pipeline in this order:
 
-1. **Frontend build** — `build.sh` runs `npm ci` when `postcss` is not
-   installed yet, then `scripts/build_frontend.sh` runs PostCSS
+1. **Frontend build** — `build.sh` runs `pnpm install --frozen-lockfile`
+   when `postcss` is not installed yet, then `scripts/build_frontend.sh` runs
+   PostCSS
    (autoprefixer + cssnano) over `src/styles/index.css` and esbuild over
    `src/scripts/index.js`, writing `_static/custom.css` and
    `_static/custom.js`.
