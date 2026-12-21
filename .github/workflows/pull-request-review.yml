@@ -18,7 +18,7 @@ permissions:
 jobs:
     claude-review:
         name: Claude Code Review
-        uses: arillso/.github/.github/workflows/ai-claude-review.yml@2026-12-13
+        uses: arillso/.github/.github/workflows/ai-claude-review.yml@2026-12-21
         permissions:
             contents: read
             pull-requests: write
