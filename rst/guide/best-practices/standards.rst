@@ -67,6 +67,7 @@ Layout
    ├── .github/
    │   ├── workflows/
    │   │   ├── pull-request.yml
+   │   │   ├── pull-request-review.yml
    │   │   ├── merge.yml
    │   │   ├── nightly-security.yml
    │   │   ├── tag.yml              # only where something is released
@@ -337,6 +338,7 @@ abbreviations (``name: CI - Ansible Collection``, not ``CI Ansible``).
 event that triggers them, not after the work they do:
 
 * ``pull-request.yml`` - checks on pull requests
+* ``pull-request-review.yml`` - Claude review on pull requests
 * ``merge.yml`` - checks after merge to ``main``
 * ``tag.yml`` - release on tag push
 * ``nightly-security.yml`` - scheduled security scans
@@ -360,6 +362,9 @@ Caller workflows in a project repository:
    * - Pull request
      - ``pull-request.yml``
      - Linting and testing on pull requests
+   * - Pull request
+     - ``pull-request-review.yml``
+     - Claude review
    * - Merge
      - ``merge.yml``
      - Linting and testing on ``main`` after merge
