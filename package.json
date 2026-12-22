@@ -1,13 +1,13 @@
 {
     "private": true,
-    "packageManager": "pnpm@12.30.0",
+    "packageManager": "pnpm@12.30.1",
     "scripts": {
         "build": "scripts/build_frontend.sh",
         "build:watch": "scripts/build_frontend.sh --watch"
     },
     "devDependencies": {
         "autoprefixer": "10.7.1",
-        "cssnano": "10.1.1",
+        "cssnano": "10.2.0",
         "esbuild": "0.28.2",
         "postcss": "8.5.35",
         "postcss-cli": "12.0.0",
