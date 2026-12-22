@@ -29,7 +29,10 @@ Every repository uses the same caller files under ``.github/workflows/``:
      - Purpose
    * - ``pull-request.yml``
      - Pull request against ``main``
-     - Lint, tests, secret scan, Claude review
+     - Lint, tests and secret scan
+   * - ``pull-request-review.yml``
+     - Pull request against ``main``
+     - Claude review
    * - ``merge.yml``
      - Push to ``main``
      - Re-run CI and the secret scan; the container image repository also
@@ -43,6 +46,9 @@ Every repository uses the same caller files under ``.github/workflows/``:
    * - ``cleanup.yml``
      - Monthly cron (``docker.ansible``, ``action.playbook``)
      - Prune old images from the registries
+
+The Claude review uses a separate caller because the review action skips a
+pull request that changes its own workflow file.
 
 Reusable workflows are referenced by date tag, for example
 ``arillso/.github/.github/workflows/ci-ansible-collection.yml@2026-11-20``.
