@@ -18,11 +18,11 @@
 # Node runtime source. Debian's apt nodejs is too old for the frontend
 # toolchain (cssnano needs Node >= 22), so node + npm come from here. npm only
 # bootstraps pnpm: Node 25+ images no longer ship Corepack.
-FROM node:26.15.0-slim@sha256:d1bc497dd8ceb2b022365a924f667bca16d1cfe64079911ede70f426a8346818 AS node
+FROM node:26.15.1-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS node
 
 # Shared base for builder and docs: Python plus Node/npm from the node stage.
 # One place to bump the digests.
-FROM python:3.15@sha256:d7b6a37ac99f6b70421289ab39653d5afa3442dbf8da38fe9da1faed005561d8 AS base
+FROM python:3.15@sha256:df4a11766eb1fc814c2c6ee97f40f2b1344721187b8ba625cd4339577823c1c3 AS base
 
 COPY --from=node /usr/local/bin/node /usr/local/bin/node
 COPY --from=node /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/npm
